@@ -16,7 +16,32 @@ Less Is More 是用于 UX 评审与改进的 agent skill：先暂时放下现有
 
 ## 安装
 
-将整个文件夹复制到 agent 支持的 skill 目录。对于本地 Agent Skills 配置，在本仓库目录执行：
+使用 Node.js 22.20 或更新版本，通过 [Skills CLI](https://github.com/vercel-labs/skills) 安装。在需要使用该 skill 的项目目录执行：
+
+```sh
+npx skills add SonghaiFan/less-is-more --skill less-is-more
+```
+
+CLI 会选择支持的 agent，并同时安装 skill 与参考文件。若要让 Codex 在不同项目中都可使用：
+
+```sh
+npx skills add SonghaiFan/less-is-more --skill less-is-more --agent codex --global
+```
+
+仓库当前为私有。请先通过 Git 或 GitHub CLI 登录有仓库访问权限的账号，例如运行 `gh auth login`；安装器会使用已有的仓库认证。
+
+查看可用 skill、更新已安装版本：
+
+```sh
+npx skills add SonghaiFan/less-is-more --list
+npx skills update less-is-more
+```
+
+全局安装使用 `npx skills update less-is-more --global` 更新。仓库根目录的 `SKILL.md` 就是可安装入口，`references/` 会随之安装；无需另行发布 npm 包或构建应用。
+
+### 手动安装
+
+也可在本地仓库中执行：
 
 ```sh
 mkdir -p ~/.agents/skills/less-is-more
@@ -24,7 +49,7 @@ cp SKILL.md ~/.agents/skills/less-is-more/
 cp -R references ~/.agents/skills/less-is-more/
 ```
 
-替换已有自定义安装前先保留原文件。入口是 `SKILL.md`，`references/` 包含模板、原则与验证指引；没有应用运行时或构建步骤。
+替换已有自定义安装前先保留原文件。参考文件包含评审模板、原则与验证指引。
 
 ## 使用示例
 

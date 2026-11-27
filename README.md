@@ -16,7 +16,32 @@ An empty conceptual drawer does not authorize deleting code, data or required ca
 
 ## Install
 
-Copy this folder into a skill directory supported by your agent. For a local Agent Skills setup, run from this checkout:
+Use Node.js 22.20 or later and the [Skills CLI](https://github.com/vercel-labs/skills). From the project where you want to use the skill:
+
+```sh
+npx skills add SonghaiFan/less-is-more --skill less-is-more
+```
+
+The CLI selects the supported agent and installs the skill with its references. To install for Codex across projects:
+
+```sh
+npx skills add SonghaiFan/less-is-more --skill less-is-more --agent codex --global
+```
+
+This repository is private. Authenticate Git or GitHub CLI with an account that has access; for example, run `gh auth login` first. The installer uses that existing repository authentication.
+
+Check what is available, then update an installed copy when needed:
+
+```sh
+npx skills add SonghaiFan/less-is-more --list
+npx skills update less-is-more
+```
+
+For a global installation, use `npx skills update less-is-more --global`. The repository's root `SKILL.md` is the installable entry point, and `references/` travels with it. No npm package publication or application build is needed.
+
+### Manual installation
+
+To copy the skill from a local checkout:
 
 ```sh
 mkdir -p ~/.agents/skills/less-is-more
@@ -24,7 +49,7 @@ cp SKILL.md ~/.agents/skills/less-is-more/
 cp -R references ~/.agents/skills/less-is-more/
 ```
 
-Keep an existing customized installation before replacing it. The entry point is `SKILL.md`; the `references/` files provide the review template, principles and verification guidance. There is no runtime dependency or application build.
+Keep an existing customized installation before replacing it. The reference files provide the review template, principles and verification guidance.
 
 ## Try it
 
